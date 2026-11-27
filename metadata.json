@@ -1,0 +1,8 @@
+{
+  "name": "Singapore Weekend",
+  "description": "Discover verified weekend performances, lifestyle markets, cultural exhibitions, sports, and live music across Singapore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
