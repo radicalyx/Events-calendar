@@ -9,6 +9,7 @@ import { singaporeCccProvider } from './providers/singaporeCcc.js';
 import { wildRiceProvider } from './providers/wildRice.js';
 import { singaporeArtMuseumProvider } from './providers/singaporeArtMuseum.js';
 import { verifiedSportsSnapshotProvider, SNAPSHOT_VERIFIED_AT } from './providers/verifiedSportsSnapshot.js';
+import { jamsOpenMicsSnapshotProvider, JAMS_SNAPSHOT_VERIFIED_AT } from './providers/jamsOpenMicsSnapshot.js';
 import { deduplicateEvents, SINGAPORE_AREAS, VALID_CATEGORIES } from './dedupe.js';
 import { runWithConcurrency, UpstreamFetchError } from './http.js';
 import {
@@ -25,6 +26,7 @@ export const PROVIDERS = [
   wildRiceProvider,
   singaporeArtMuseumProvider,
   verifiedSportsSnapshotProvider,
+  jamsOpenMicsSnapshotProvider,
 ];
 
 // Lightweight ephemeral cache strictly to avoid redundant upstream bursts within a warm runtime
@@ -415,7 +417,7 @@ export async function queryEvents(rawQuery = {}, now = new Date()) {
       isPartial,
       hasLiveEvents,
       hasSnapshotEvents,
-      snapshotVerifiedAt: SNAPSHOT_VERIFIED_AT,
+      snapshotVerifiedAt: JAMS_SNAPSHOT_VERIFIED_AT > SNAPSHOT_VERIFIED_AT ? JAMS_SNAPSHOT_VERIFIED_AT : SNAPSHOT_VERIFIED_AT,
       sources: collected.providerStatuses,
       cachePolicy: cacheControl,
       storageNote:

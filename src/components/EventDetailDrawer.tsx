@@ -209,6 +209,68 @@ export function EventDetailDrawer({
               </div>
             )}
 
+            {event.socialMedia && (
+              <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt className="text-xs font-semibold text-[#6B655D]">Social media posts</dt>
+                <dd className="mt-1.5 space-y-3 sm:col-span-2 sm:mt-0">
+                  {event.socialMedia.channels.length > 0 && (
+                    <div>
+                      <p className="text-xs font-medium text-[#57534E]">Official venue / organiser channels</p>
+                      <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+                        {event.socialMedia.channels.map((ch) =>
+                          isSafeHttpUrl(ch.url) ? (
+                            <a
+                              key={`${ch.platform}-${ch.url}`}
+                              href={ch.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-semibold text-[#0F766E] underline decoration-[#0F766E]/35 underline-offset-2 hover:decoration-[#0F766E]"
+                            >
+                              <span>
+                                {ch.platform === 'facebook'
+                                  ? 'Facebook'
+                                  : ch.platform === 'instagram'
+                                    ? 'Instagram'
+                                    : 'TikTok'}
+                                {ch.handle ? ` (${ch.handle})` : ''}
+                              </span>
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          ) : null
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {event.socialMedia.postSearches.length > 0 && (
+                    <div>
+                      <p className="text-xs font-medium text-[#57534E]">Find posts, reels & videos about this event</p>
+                      <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+                        {event.socialMedia.postSearches.map((ps) =>
+                          isSafeHttpUrl(ps.url) ? (
+                            <a
+                              key={`${ps.platform}-search`}
+                              href={ps.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-[#171614] underline decoration-[#D4CEC4] underline-offset-2 hover:text-[#0F766E] hover:decoration-[#0F766E]"
+                            >
+                              <span>{ps.label}</span>
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          ) : null
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  <p className="text-[11px] leading-relaxed text-[#78716C]">
+                    Links open directly on Facebook, Instagram, and TikTok without requiring API keys or scraping behind platform logins.
+                  </p>
+                </dd>
+              </div>
+            )}
+
             <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
               <dt className="text-xs font-semibold text-[#6B655D]">Source & provenance</dt>
               <dd className="mt-1.5 space-y-2 sm:col-span-2 sm:mt-0">

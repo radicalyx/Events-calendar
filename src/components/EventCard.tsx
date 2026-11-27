@@ -158,7 +158,7 @@ export function EventCard({ event, isSaved, onToggleSave, onOpenDetail }: EventC
           {event.description}
         </p>
 
-        {/* Footer metadata & actions */}
+        {/* Footer metadata, social post links & actions */}
         <div className="mt-auto pt-4">
           <div className="border-t border-[#EFECE6] pt-3.5">
             <div className="flex items-center justify-between gap-2 text-xs text-[#6B655D]">
@@ -183,6 +183,43 @@ export function EventCard({ event, isSaved, onToggleSave, onOpenDetail }: EventC
                   : 'Verified live'}
               </span>
             </div>
+
+            {/* Social media post discovery links (Facebook, Instagram, TikTok — zero-pill inline links) */}
+            {event.socialMedia && event.socialMedia.postSearches.length > 0 && (
+              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#6B655D]">
+                <span className="font-medium text-[#57534E]">Social posts:</span>
+                {(['facebook', 'instagram', 'tiktok'] as const).map((platform, idx) => {
+                  const official = event.socialMedia?.channels.find((c) => c.platform === platform);
+                  const search = event.socialMedia?.postSearches.find((s) => s.platform === platform);
+                  const href = official?.url || search?.url;
+                  if (!isSafeHttpUrl(href)) return null;
+                  const label =
+                    platform === 'facebook'
+                      ? 'Facebook'
+                      : platform === 'instagram'
+                        ? 'Instagram'
+                        : 'TikTok';
+                  return (
+                    <span key={platform} className="inline-flex items-center gap-2">
+                      {idx > 0 && <span aria-hidden="true" className="text-[#D4CEC4]">·</span>}
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={
+                          official
+                            ? `Official ${label} (${official.handle})`
+                            : `Search ${label} posts for ${event.title}`
+                        }
+                        className="font-medium text-[#3F3B36] underline decoration-[#D4CEC4] underline-offset-2 transition-colors hover:text-[#0F766E] hover:decoration-[#0F766E]"
+                      >
+                        {label}
+                      </a>
+                    </span>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="mt-3 flex items-center gap-2.5">
               <button

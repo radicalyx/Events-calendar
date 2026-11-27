@@ -389,7 +389,8 @@ export default function App() {
 
                 <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-[#4B4640]">
                   Browse verified weekend performances, lifestyle markets, cultural exhibitions,
-                  sports, and live music across Singapore’s official venues and calendars.
+                  sports, live music, and band jams & open mics across Singapore — with direct links
+                  to event posts on Facebook, Instagram, and TikTok.
                 </p>
               </div>
 
@@ -800,7 +801,7 @@ export default function App() {
                       <>
                         <span aria-hidden="true" className="text-[#C7C1B7]">·</span>
                         <span className="text-[#854D0E] tabular-nums">
-                          Sports snapshot verified {formatSgTimestamp(data.snapshotVerifiedAt)}
+                          Snapshots verified {formatSgTimestamp(data.snapshotVerifiedAt)}
                         </span>
                       </>
                     )}

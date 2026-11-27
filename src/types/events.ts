@@ -1,4 +1,31 @@
-export type EventCategory = 'Performances' | 'Lifestyle' | 'Cultural' | 'Sports' | 'Music';
+export type EventCategory =
+  | 'Performances'
+  | 'Lifestyle'
+  | 'Cultural'
+  | 'Sports'
+  | 'Music'
+  | 'Jams & Open Mics';
+
+export type SocialPlatform = 'facebook' | 'instagram' | 'tiktok';
+
+export interface SocialChannel {
+  platform: SocialPlatform;
+  handle: string;
+  url: string;
+  label: string;
+}
+
+export interface SocialPostSearch {
+  platform: SocialPlatform;
+  url: string;
+  query: string;
+  label: string;
+}
+
+export interface EventSocialMedia {
+  channels: SocialChannel[];
+  postSearches: SocialPostSearch[];
+}
 
 export type EventStatus = 'scheduled' | 'cancelled' | 'postponed' | 'sold-out' | 'unknown';
 export type EventDataMode = 'live' | 'snapshot';
@@ -56,6 +83,7 @@ export interface WeekendEvent {
   retrievedAt: string;
   dataMode: EventDataMode;
   provenance: EventProvenance[];
+  socialMedia?: EventSocialMedia;
   uncertaintyNote: string | null;
 }
 
@@ -209,6 +237,14 @@ export const CATEGORY_META: Record<
     fallbackBg: 'from-[#3B0764] to-[#6D28D9]',
     artworkUrl: '/src/assets/images/category_music_1795513543563.jpg',
   },
+  'Jams & Open Mics': {
+    label: 'Jams & Open Mics',
+    shortDesc: 'Band jams, acoustic open mics, jazz jams & comedy open mics',
+    textAccent: 'text-[#C2410C]',
+    dotAccent: 'bg-[#C2410C]',
+    fallbackBg: 'from-[#7C2D12] to-[#C2410C]',
+    artworkUrl: '/src/assets/images/category_jams_open_mics_1795745891562.jpg',
+  },
 };
 
 export const ALL_CATEGORIES: EventCategory[] = [
@@ -217,4 +253,5 @@ export const ALL_CATEGORIES: EventCategory[] = [
   'Cultural',
   'Sports',
   'Music',
+  'Jams & Open Mics',
 ];

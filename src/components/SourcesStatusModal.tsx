@@ -174,6 +174,9 @@ export function SourcesStatusModal({
                   <strong className="text-[#171614]">Coverage note:</strong> Singapore Weekend aggregates selected official Singapore venues and calendars and does not claim to list every event in Singapore. Commercial ticketing platforms with anti-bot protections (such as Singapore Sports Hub, SISTIC, or Parkrun SG) are never scraped against access controls.
                 </p>
                 <p>
+                  <strong className="text-[#171614]">Facebook, Instagram & TikTok posts:</strong> Because social platforms require user sign-in or secret API keys for automated feeds, each event links directly to verified organiser social accounts and live event-post searches on Facebook, Instagram, and TikTok.
+                </p>
+                <p>
                   <strong className="text-[#171614]">Caching & stateless storage:</strong> Responses use standard HTTP edge caching (s-maxage=1800, stale-while-revalidate=3600). Because this app runs without a database, previously fetched datasets are not durably persisted across server restarts.
                 </p>
               </div>

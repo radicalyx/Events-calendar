@@ -5,8 +5,16 @@
 
 import { SG_TIMEZONE } from './weekend.js';
 import { sanitiseExternalUrl, sanitiseText } from './http.js';
+import { buildEventSocialMedia } from './social.js';
 
-export const VALID_CATEGORIES = ['Performances', 'Lifestyle', 'Cultural', 'Sports', 'Music'];
+export const VALID_CATEGORIES = [
+  'Performances',
+  'Lifestyle',
+  'Cultural',
+  'Sports',
+  'Music',
+  'Jams & Open Mics',
+];
 
 export const SINGAPORE_AREAS = [
   'Marina Bay',
@@ -88,8 +96,14 @@ export function classifyCategories({ rawGenres = [], title = '', description = '
   if (/lifestyle|market|workshop|craft|food|fair|family|outdoor|garden|floral|christmas|santa|kids|community/.test(genreStr)) {
     cats.add('Lifestyle');
   }
+  if (/open[\s-]?mic|jam|spoken word|acoustic night/.test(genreStr)) {
+    cats.add('Jams & Open Mics');
+  }
 
   // Keyword classification from title + description
+  if (/\b(open[\s-]?mic|band jam|jam session|open jam|jam night|jazz jam|blues jam|acoustic jam|spoken word|improv jam|sit-in jam)\b/.test(text)) {
+    cats.add('Jams & Open Mics');
+  }
   if (/\b(concert|symphony|orchestra|jazz|recital|live tour|band|singer|acoustic|chamber music|candlelight|choir|violin|piano|guitar|dj set|music experience)\b/.test(text)) {
     cats.add('Music');
   }
@@ -233,6 +247,12 @@ export function normalizeEvent(raw, { providerId, sourceName, sourcePriority = 2
         lastVerifiedAt,
       },
     ],
+    socialMedia: buildEventSocialMedia({
+      providerId,
+      title,
+      venueName,
+      explicitSocial: raw.socialOverride || null,
+    }),
     uncertaintyNote: raw.uncertaintyNote ? sanitiseText(raw.uncertaintyNote, 180) : null,
   };
 }
